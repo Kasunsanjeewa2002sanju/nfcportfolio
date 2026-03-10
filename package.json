@@ -1,0 +1,22 @@
+{
+  "name": "nfc-portfolio-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=apps/api-server",
+    "dev:admin": "npm run dev --workspace=apps/admin-panel",
+    "dev:web": "npm run dev --workspace=apps/portfolio-web",
+    "build:api": "npm run build --workspace=apps/api-server",
+    "build:admin": "npm run build --workspace=apps/admin-panel",
+    "build:web": "npm run build --workspace=apps/portfolio-web",
+    "build:all": "npm run build:api && npm run build:admin && npm run build:web",
+    "build:static": "npm run build:admin && npm run build:web"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

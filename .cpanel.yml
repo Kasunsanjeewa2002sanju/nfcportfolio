@@ -1,0 +1,28 @@
+# cPanel Deployment Configuration
+# This file can be used if your Namecheap hosting has Git Version Control enabled
+# 
+# Note: This only handles file deployment. You still need to:
+# 1. Build static files locally before pushing
+# 2. Host API server separately
+# 3. Configure environment variables
+
+---
+deployment:
+  tasks:
+    # Deploy portfolio web to public_html
+    - export DEPLOYPATH=/home/username/public_html/
+    - /bin/cp -R apps/portfolio-web/out/* $DEPLOYPATH
+    
+    # Deploy admin panel to public_html/admin
+    - export ADMINPATH=/home/username/public_html/admin/
+    - /bin/mkdir -p $ADMINPATH
+    - /bin/cp -R apps/admin-panel/dist/* $ADMINPATH
+
+# IMPORTANT: 
+# 1. Replace 'username' with your cPanel username
+# 2. Build locally before pushing: npm run build:static
+# 3. Commit the out/ and dist/ folders (normally gitignored)
+# 4. Push to trigger automatic deployment
+
+# Alternative: Manual FTP/cPanel File Manager upload is often simpler
+# for shared hosting deployments.
